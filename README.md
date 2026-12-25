@@ -85,7 +85,7 @@ DeRiseis, C. (2026). CAA Detector: finding cerebral amyloid angiopathy in amyloi
 }
 ```
 
-Please cite the three papers behind it too. [caa-detector.bib](site/caa-detector.bib) and [caa-detector.ris](site/caa-detector.ris) hold all four, ready for Zotero, EndNote or LaTeX, and GitHub's "Cite this repository" button gives the first. Say which version you used: later ones may answer differently.
+Please cite the three papers behind it too. [caa-detector.bib](site/caa-detector.bib) and [caa-detector.ris](site/caa-detector.ris) hold all four, ready for Zotero, EndNote or LaTeX, and GitHub's "Cite this repository" button gives the first. Say which version you used: later ones may answer differently. The DOI above is for version 0.3.0; [10.5281/zenodo.25616977](https://doi.org/10.5281/zenodo.25616977) covers every version and always opens the newest.
 
 ## Credits
 

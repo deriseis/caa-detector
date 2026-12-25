@@ -5,6 +5,10 @@ type: software
 version: "0.3.0"
 date-released: 2026-12-25
 doi: "10.5281/zenodo.25616978"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25616977"
+    description: "All versions; always opens the newest"
 authors:
   - family-names: DeRiseis
     given-names: Christopher
