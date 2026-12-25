@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deriseis.github.io/caa-detector/sitemap.xml

@@ -1,0 +1,5 @@
+"""Does the processor give the exam's answers too? 160 exam squares: the 40 closest to the cut-off, and 120 at random. Equivalence only."""
+import sys,csv,zipfile,random,time,numpy as np,cv2; sys.path.insert(0,"E:/CAA Tissue Explorer/release/caa-detector"); import caa_detect as t
+r=list(csv.DictReader(open("E:/CAA Tissue Explorer/caa-detector/exam4/calls4.csv"))); random.seed(3); q=sorted(r,key=lambda x:abs(float(x["score"])))[:40]+random.sample(r,120)
+Z=zipfile.ZipFile("D:/Research Data/CAA Tissue Explorer/caa-detector/exam4-SEALED/tile_seg.zip"); im=[cv2.imdecode(np.frombuffer(Z.read("tile_seg/blobs/"+x["imagename"]),"u1"),1) for x in q]; d=t.Detector(t.get_weights(),"cpu"); a=time.time(); s=d.score_squares(im); o=np.array([float(x["score"]) for x in q]); c=np.array([x["call"]=="1" for x in q])
+print("processor, 160 squares:",round(time.time()-a),"s | biggest difference",round(float(abs(s-o).max()),4),"| answers changed",[(x["imagename"],x["score"],round(float(v),4)) for x,v,k in zip(q,s,c) if (v>0)!=k])

@@ -1,0 +1,121 @@
+{
+ "two new hospitals": {
+  "squares": 13870,
+  "experts": [
+   0.83,
+   0.694,
+   0.835,
+   0.813,
+   0.829
+  ],
+  "bar": 0.694,
+  "ours": 0.738,
+  "brown_best": 0.123,
+  "found_of_clear": "203/234",
+  "found": 0.8675213675213675,
+  "flagged": 288,
+  "flagged_right": 0.743,
+  "flagged_nobody": 56,
+  "no": 13547,
+  "ranking": 0.9978,
+  "precision_recall_area": 0.889
+ },
+ "Pittsburgh": {
+  "squares": 6120,
+  "experts": [
+   0.826,
+   0.68,
+   0.831,
+   0.827,
+   0.822
+  ],
+  "bar": 0.68,
+  "ours": 0.737,
+  "brown_best": 0.117,
+  "found_of_clear": "156/174",
+  "found": 0.896551724137931,
+  "flagged": 225,
+  "flagged_right": 0.724,
+  "flagged_nobody": 46,
+  "no": 5887,
+  "ranking": 0.9963,
+  "precision_recall_area": 0.878
+ },
+ "UT Southwestern": {
+  "squares": 7750,
+  "experts": [
+   0.836,
+   0.728,
+   0.841,
+   0.773,
+   0.847
+  ],
+  "bar": 0.728,
+  "ours": 0.733,
+  "brown_best": 0.046,
+  "found_of_clear": "47/60",
+  "found": 0.7833333333333333,
+  "flagged": 63,
+  "flagged_right": 0.81,
+  "flagged_nobody": 10,
+  "no": 7660,
+  "ranking": 0.9991,
+  "precision_recall_area": 0.917
+ },
+ "UC Davis": {
+  "squares": 6229,
+  "experts": [
+   0.71,
+   0.472,
+   0.728,
+   0.703,
+   0.646
+  ],
+  "bar": 0.472,
+  "ours": 0.696,
+  "brown_best": 0.211,
+  "found_of_clear": "61/68",
+  "found": 0.8970588235294118,
+  "flagged": 80,
+  "flagged_right": 0.812,
+  "flagged_nobody": 13,
+  "no": 6095,
+  "ranking": 0.9982,
+  "precision_recall_area": 0.929
+ },
+ "two new, without part-CAA squares": {
+  "squares": 13693,
+  "experts": [
+   0.858,
+   0.747,
+   0.862,
+   0.835,
+   0.851
+  ],
+  "bar": 0.747,
+  "ours": 0.82,
+  "brown_best": 0.11,
+  "found_of_clear": "179/203",
+  "found": 0.8817733990147784,
+  "flagged": 213,
+  "flagged_right": 0.869,
+  "flagged_nobody": 18,
+  "no": 13417,
+  "ranking": 0.999,
+  "precision_recall_area": 0.963
+ },
+ "ours minus lowest expert, 95% range by slide": [
+  -0.013,
+  0.042,
+  0.106
+ ],
+ "false alarms: most experts said plaque": 19,
+ "false alarms, all": 56,
+ "marks": {
+  "1 agrees like an expert at two new hospitals": true,
+  "2 holds at each new hospital": true,
+  "3 useful: finds 80% and half of flags right": true,
+  "4 beats amount of brown": true
+ },
+ "PASS": true
+}

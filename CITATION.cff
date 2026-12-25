@@ -1,0 +1,112 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it as below, and also cite the three papers whose shared data made it possible (see CREDITS.md)."
+title: "CAA Detector: finding cerebral amyloid angiopathy in amyloid-stained brain tissue"
+type: software
+version: "0.3.0"
+date-released: 2026-12-25
+doi: "10.5281/zenodo.25616978"
+authors:
+  - family-names: DeRiseis
+    given-names: Christopher
+    affiliation: "Independent researcher"
+    orcid: "https://orcid.org/0009-0009-2706-0082"
+license: Apache-2.0
+repository-code: "https://github.com/deriseis/caa-detector"
+url: "https://github.com/deriseis/caa-detector"
+abstract: "A free tool that says whether cerebral amyloid angiopathy (CAA) is present in a picture of amyloid-stained brain tissue. Early release, research use only, not for diagnosis."
+keywords:
+  - cerebral amyloid angiopathy
+  - neuropathology
+  - digital pathology
+  - amyloid beta
+  - deep learning
+references:
+  - type: article
+    title: "Interpretable classification of Alzheimer's disease pathologies with a convolutional neural network pipeline"
+    authors:
+      - family-names: "Tang"
+        given-names: "Ziqi"
+      - family-names: "Chuang"
+        given-names: "Kangway V."
+      - family-names: "DeCarli"
+        given-names: "Charles"
+      - family-names: "Jin"
+        given-names: "Lee-Way"
+      - family-names: "Beckett"
+        given-names: "Laurel"
+      - family-names: "Keiser"
+        given-names: "Michael J."
+      - family-names: "Dugger"
+        given-names: "Brittany N."
+    journal: "Nature Communications"
+    year: 2019
+    volume: 10
+    start: "2173"
+    doi: "10.1038/s41467-019-10212-1"
+  - type: article
+    title: "Deep learning from multiple experts improves identification of amyloid neuropathologies"
+    authors:
+      - family-names: "Wong"
+        given-names: "Daniel R."
+      - family-names: "Tang"
+        given-names: "Ziqi"
+      - family-names: "Mew"
+        given-names: "Nicholas C."
+      - family-names: "Das"
+        given-names: "Sakshi"
+      - family-names: "Athey"
+        given-names: "Justin"
+      - family-names: "McAleese"
+        given-names: "Kirsty E."
+      - family-names: "Kofler"
+        given-names: "Julia K."
+      - family-names: "Flanagan"
+        given-names: "Margaret E."
+      - family-names: "Borys"
+        given-names: "Ewa"
+      - family-names: "White"
+        given-names: "Charles L."
+        name-suffix: "III"
+      - family-names: "Butte"
+        given-names: "Atul J."
+      - family-names: "Dugger"
+        given-names: "Brittany N."
+      - family-names: "Keiser"
+        given-names: "Michael J."
+    journal: "Acta Neuropathologica Communications"
+    year: 2022
+    volume: 10
+    start: "66"
+    doi: "10.1186/s40478-022-01365-0"
+  - type: article
+    title: "Learning fast and fine-grained detection of amyloid neuropathologies from coarse-grained expert labels"
+    authors:
+      - family-names: "Wong"
+        given-names: "Daniel R."
+      - family-names: "Magaki"
+        given-names: "Shino D."
+      - family-names: "Vinters"
+        given-names: "Harry V."
+      - family-names: "Yong"
+        given-names: "William H."
+      - family-names: "Monuki"
+        given-names: "Edwin S."
+      - family-names: "Williams"
+        given-names: "Christopher K."
+      - family-names: "Martini"
+        given-names: "Alessandra C."
+      - family-names: "DeCarli"
+        given-names: "Charles"
+      - family-names: "Khacherian"
+        given-names: "Chris"
+      - family-names: "Graff"
+        given-names: "John P."
+      - family-names: "Dugger"
+        given-names: "Brittany N."
+      - family-names: "Keiser"
+        given-names: "Michael J."
+    journal: "Communications Biology"
+    year: 2023
+    volume: 6
+    start: "668"
+    doi: "10.1038/s42003-023-05031-6"

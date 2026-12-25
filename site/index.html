@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAA Detector: find amyloid in brain vessel walls</title>
+<meta name="description" content="A free, open tool that looks at pictures of stained brain tissue and says whether cerebral amyloid angiopathy (CAA) is there. For research only.">
+<meta name="author" content="Christopher DeRiseis">
+<meta name="theme-color" content="#141416">
+<link rel="canonical" href="https://deriseis.github.io/caa-detector/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deriseis.github.io/caa-detector/">
+<meta property="og:title" content="CAA Detector: find amyloid in brain vessel walls">
+<meta property="og:site_name" content="CAA Detector">
+<meta property="og:description" content="A free, open tool that looks at pictures of stained brain tissue and says whether cerebral amyloid angiopathy (CAA) is there. For research only.">
+<meta property="og:image" content="https://deriseis.github.io/caa-detector/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stained brain tissue on the left; on the right the same tissue with the coated blood vessels lit up in amber.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CAA Detector: find amyloid in brain vessel walls">
+<meta name="twitter:description" content="A free, open tool that looks at pictures of stained brain tissue and says whether cerebral amyloid angiopathy (CAA) is there. For research only.">
+<meta name="twitter:image" content="https://deriseis.github.io/caa-detector/img/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["SoftwareApplication","SoftwareSourceCode"],"name":"CAA Detector","softwareVersion":"0.3.0","datePublished":"2026-12-25","identifier":"https://doi.org/10.5281/zenodo.25616978","applicationCategory":"Research software","operatingSystem":"Windows, macOS, Linux","url":"https://deriseis.github.io/caa-detector/","license":"https://www.apache.org/licenses/LICENSE-2.0","codeRepository":"https://github.com/deriseis/caa-detector","alternateName":"CAA Detector: finding cerebral amyloid angiopathy in amyloid-stained brain tissue","citation":["https://doi.org/10.1038/s41467-019-10212-1","https://doi.org/10.1186/s40478-022-01365-0","https://doi.org/10.1038/s42003-023-05031-6"],"isAccessibleForFree":true,"description":"Says whether cerebral amyloid angiopathy (CAA) is present in a picture of amyloid-stained brain tissue. Research use only.","author":{"@type":"Person","name":"Christopher DeRiseis","identifier":"https://orcid.org/0009-0009-2706-0082"}}</script>
+<meta name="citation_title" content="CAA Detector: finding cerebral amyloid angiopathy in amyloid-stained brain tissue">
+<meta name="citation_author" content="DeRiseis, Christopher">
+<meta name="citation_publication_date" content="2026/12/25">
+<meta name="citation_doi" content="10.5281/zenodo.25616978">
+<link rel="alternate" type="application/x-bibtex" href="caa-detector.bib" title="BibTeX">
+<link rel="alternate" type="application/x-research-info-systems" href="caa-detector.ris" title="RIS">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav aria-label="Sections"><div class="wrap">
+  <a class="mark" href="#top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><circle cx="12" cy="12" r="5" stroke="#ffb866" stroke-width="2.4"/></svg>CAA Detector</a>
+  <button type="button" class="pill menu" id="menu" aria-expanded="false" aria-controls="links" hidden>Menu</button>
+  <div class="links" id="links">
+    <a href="#hard">Why it's hard</a><a href="#results">Results</a><a href="#training">How it learned</a><a href="#use">Use it</a><a href="#limits">Limits</a><a href="#cite">Cite</a><a class="o" href="#credits">Credits</a>
+    <a class="o" href="https://deriseis.github.io/caa-tissue-explorer/">CAA Tissue Explorer</a>
+    <a class="pill" href="https://github.com/deriseis/caa-detector">GitHub</a>
+  </div>
+</div></nav>
+
+<main id="main">
+<header class="hero wrap">
+  <p class="k">Cerebral amyloid angiopathy (CAA) · free and open research tool</p>
+  <div class="hero-in">
+    <div><h1>Finding CAA in pictures of brain tissue</h1>
+    <p class="res">In its exam, it agreed with the experts about as well as <a href="#results">the lowest of the five did</a>.</p></div>
+    <p>CAA is a build-up of amyloid protein in the walls of the brain's blood vessels, and it can cause bleeding in the brain. Drag the line: a real stained slide on the left, what the detector sees on the right. <b>It lights up where it finds CAA.</b></p>
+  </div>
+  <dl class="meta">
+    <div><dt>By</dt><dd>Christopher DeRiseis, independent researcher</dd></div>
+    <div><dt>Version</dt><dd>0.3, early release · December 2026</dd></div>
+    <div><dt>Tested on</dt><dd>13,870 squares, two new hospitals</dd></div>
+    <div><dt>For</dt><dd>Research only, not diagnosis</dd></div>
+  </dl>
+</header>
+
+<section class="viewer" aria-label="See the detector at work"><div class="wrap">
+  <div class="picks" id="picks" role="group" aria-label="Pictures"><p class="k">Pictures</p></div>
+  <div class="stage" id="stage">
+    <img id="a" src="img/vessels.webp" fetchpriority="high" width="1200" height="1200" alt="Stained brain tissue">
+    <div class="see"><canvas id="c" width="1200" height="1200" aria-hidden="true"></canvas></div>
+    <span class="tag l">Slide</span><span class="tag r">What the detector sees</span>
+    <span class="bar" id="bar"><i></i><span>0.1 mm</span></span>
+    <div class="line" id="line" role="slider" tabindex="0" aria-label="Compare the slide with what the detector sees" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="grip"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+  </div>
+  <div class="read">
+    <div class="now" id="now" aria-atomic="true"><div class="verdict"><div><span class="k">Experts</span><b id="ex"></b><small id="ex2"></small></div><div><span class="k">Detector</span><b id="de"></b><small id="de2"></small></div></div>
+    <p class="agree" id="ag"><i></i><span></span></p>
+    <p id="tx"></p></div>
+    <noscript><p>The viewer needs JavaScript. The results and instructions below work without it.</p></noscript>
+    <p class="hon">It answers in squares: the outline marks the ones it flagged, and brighter means a higher score. The score is not a percentage. Five pictures chosen by hand, one mistake included. The finished detector learned from this set, so what you see here comes from smaller practice versions that had never seen that person's tissue.</p>
+  </div>
+</div></section>
+
+<section class="s wrap" id="hard">
+  <p class="k">The problem</p>
+  <h2>Not every brown ring is CAA</h2>
+  <p class="lead why">CAA is a leading cause of bleeding in the outer regions of the brain, and it adds to memory and thinking problems with age. The surest way to confirm it is still to look at brain tissue under a microscope, after death or from a biopsy. <a href="https://doi.org/10.1016/S1474-4422(22)00208-3">Charidimou et al., 2022</a></p>
+  <div class="two">
+    <p class="lead">The stain turns amyloid brown wherever it is. In CAA it coats a vessel wall. In a plaque it sits in the tissue itself, and a plaque can look a lot like a small vessel.</p>
+    <p class="lead">Today people tell them apart by eye, slide by slide. A tool that does a first pass could save hours and count the same way every time.</p>
+  </div>
+  <div class="six">
+    <figure class="y"><img src="img/ex1.jpg" width="256" height="256" alt="Large vessel with a brown coated wall"><figcaption>CAA</figcaption></figure>
+    <figure class="y"><img src="img/ex2.jpg" width="256" height="256" alt="Small vessel with a brown ring"><figcaption>CAA, small vessel</figcaption></figure>
+    <figure><img src="img/ex3.jpg" width="256" height="256" alt="Round brown plaque with a dark core"><figcaption>Plaque</figcaption></figure>
+    <figure><img src="img/ex4.jpg" width="256" height="256" alt="Dense brown plaque shaped like a ring"><figcaption>Plaque</figcaption></figure>
+    <figure><img src="img/ex5.jpg" width="256" height="256" alt="Blood vessel with no brown in its wall"><figcaption>Clean vessel</figcaption></figure>
+    <figure><img src="img/ex6.jpg" width="256" height="256" alt="Tissue with no stain"><figcaption>Plain tissue</figcaption></figure>
+  </div>
+</section>
+
+<section class="s wrap" id="results">
+  <p class="k">Results</p>
+  <h2>One exam, two hospitals it had never seen</h2>
+  <p class="lead">Five trained experts had each marked 13,870 small squares from Pittsburgh and UT Southwestern. The rules were written down first, and the exam was run once. It passed.</p>
+  <div class="stats">
+    <div><b>203 <small>of 234</small></b><p>clear CAA squares found, meaning at least three experts agreed</p></div>
+    <div><b>74%</b><p>of its flags were right, meaning at least two experts agreed</p></div>
+    <div><b>56 <small>of 13,547</small></b><p>flagged where no expert saw CAA</p></div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>It agrees about as well as the lowest of the five experts</h3>
+      <p style="margin-top:8px">Experts don't always agree with each other, so the fair question is whether the detector agrees with them as well as they do. It came fifth of six at both hospitals: just above one expert, and below the other four.</p>
+      <div class="note"><p class="k">Technical detail</p><p>Mean Cohen's kappa: detector 0.738, annotators 0.694 to 0.835 (13,870 tiles, 18 slides, NAB228 and 6E10). The gap over the lowest annotator is 0.04, 95% interval -0.01 to 0.11, so the margin is uncertain; at UT Southwestern it is only 0.005. The detector flagged 288 tiles, more than any annotator (147 to 279). Tiles were already centred on stained spots, so these aren't whole-slide rates, and one annotator also labelled part of the training data. <a href="https://github.com/deriseis/caa-detector/blob/main/docs/RESULTS.md#read-this-before-quoting-it">All the caveats</a></p></div>
+    </div>
+    <figure class="chart" id="chart" aria-label="Agreement with the experts. Pittsburgh: detector 0.737, experts 0.680, 0.822, 0.826, 0.827 and 0.831. UT Southwestern: detector 0.733, experts 0.728, 0.773, 0.836, 0.841 and 0.847."></figure>
+  </div>
+  <h3 class="sub">It took three tries</h3>
+  <p class="cap">Every score here is on the same 200 pictures from three hospitals, marked by four experts. The dashed line is the lowest expert, at 0.63.</p>
+  <table class="prog" role="table">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Version</th><th role="columnheader" scope="col">Agreement with the experts</th><th role="columnheader" scope="col">Clear CAA found</th><th role="columnheader" scope="col">False alarms</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">Published tool<em>For comparison</em><small>From the 2023 paper that shared these pictures.</small></th><td role="cell" style="--v:.458"><i></i><b>0.46</b></td><td role="cell">60 <small>of 72</small></td><td role="cell">20 <small>of 91</small></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Version 1<em>Missed</em><small>Ranked CAA above plaques well, but its yes or no wasn't dependable.</small></th><td role="cell" colspan="3" class="na">Stopped before it reached these pictures</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Version 2<em>Missed</em><small>Met two of its four marks. Small look-alike rings at one hospital fooled it, and that hospital's pictures were zoomed in closer.</small></th><td role="cell" style="--v:.617"><i></i><b>0.62</b></td><td role="cell">72 <small>of 72</small></td><td role="cell">13 <small>of 91</small></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Version 2, zoom fixed<em>Practice</em><small>The same networks, with every hospital's zoom matched.</small></th><td role="cell" style="--v:.669"><i></i><b>0.67</b></td><td role="cell">71 <small>of 72</small></td><td role="cell">7 <small>of 91</small></td></tr>
+      <tr role="row" class="ok"><th role="rowheader" scope="row">Version 3<em>Practice here, then passed its exam</em><small>Also learned from pictures like these. Scored here on people it hadn't seen.</small></th><td role="cell" style="--v:.712"><i></i><b>0.71</b></td><td role="cell">70 <small>of 72</small></td><td role="cell">2 <small>of 91</small></td></tr>
+    </tbody>
+  </table>
+  <p class="cap">Clear CAA means at least three of the four experts said yes. A false alarm is a flag on a picture where none did. "Practice" means the answers had already been seen, so it can't count as a pass. That's why version 3 sat the new exam above. With only 200 pictures, small steps between rows could be partly luck. <a href="https://github.com/deriseis/caa-detector/blob/main/docs/RESULTS.md">Read the full results, misses included</a>.</p>
+  <div class="note"><p class="k">Technical detail</p><p>Mean Cohen's kappa against four annotators, on whole pictures, so not the same scale as the exam's 0.738. Version 2's 95% range was 0.44 to 0.82. Scored the same way as version 2, version 3 gets 0.726, a lead of about 0.06 over the zoom-fixed version (90% range 0.01 to 0.10). Part of that is where the cut-off sits: with cut-offs chosen on other people, the two are level (0.706 and 0.705).</p></div>
+</section>
+
+<section class="s wrap" id="training">
+  <p class="k">The machine learning</p>
+  <h2>How it learned to tell them apart</h2>
+  <p class="lead">Nobody wrote rules like "look for a ring". It was shown tens of thousands of small squares that experts had already marked, and it adjusted itself until its answers came close to theirs.</p>
+  <ol class="how">
+    <li><h3>Start with trained eyes</h3><p>The networks had already learned edges, colours and shapes from everyday photos. That's a common head start called transfer learning.</p></li>
+    <li><h3>Learn from one hospital</h3><p>76,348 marked squares from 43 people. Only 2,266 showed CAA, so each lesson was evenly split: a third CAA, a third plaques, a third neither.</p></li>
+    <li><h3>Study the look-alikes</h3><p>Then 200 larger pictures from three hospitals, marked by four experts. Clean squares that had tempted it were shown more often.</p></li>
+    <li><h3>Get tested on strangers</h3><p>In practice it was always marked on people it hadn't learned from, so it couldn't pass by remembering a brain.</p></li>
+  </ol>
+  <h3 class="sub">What happens to one square</h3>
+  <div class="steps">
+    <figure><img src="img/step1.jpg" width="467" height="467" alt="A square of stained tissue with one thickly coated vessel"><figcaption><b>1. The square</b>About 0.13 mm across, set to the right zoom. This one was in its lessons.</figcaption></figure>
+    <figure><img src="img/step2.jpg" width="467" height="467" alt="The same square with its stain shifted to a standard brown"><figcaption><b>2. One shade of brown</b>Every lab's stain looks different, so warm colours are matched first.</figcaption></figure>
+    <figure><ol class="votes" aria-label="Scores from the five pairs. The middle one is 3.6."><li style="--v:3.7"><i></i><b>3.7</b></li><li class="mid" style="--v:3.6"><i></i><b>3.6</b></li><li style="--v:3.3"><i></i><b>3.3</b></li><li style="--v:4.4"><i></i><b>4.4</b></li><li style="--v:2.8"><i></i><b>2.8</b></li></ol><figcaption><b>3. Five pairs score it</b>Ten networks of two designs, in pairs. Each bar is one pair's score.</figcaption></figure>
+    <figure class="lit"><img src="img/step4.jpg" width="467" height="467" alt="The same square lit up in amber"><span>CAA</span><figcaption><b>4. The middle score decides</b>3.6 is above the line at 0, so the answer is CAA and the square lights up. One odd network can't swing it.</figcaption></figure>
+  </div>
+  <div class="note"><p class="k">Technical detail</p><p>Five ResNet-18 and five ConvNeXt-Tiny, ImageNet-pretrained and fine-tuned in PyTorch on 256 px tiles at 0.5 µm per pixel, with folds split by person. Stage 1 used Tang 2019 (2,266 CAA, 65,469 plaque and 8,613 other tiles). Stage 2 mixed those with Wong 2023, using the share of four annotators who boxed CAA as the target, and hard-negative sampling. Training used the original colours with strong colour changes; the one-shade-of-brown step is only for when the detector runs. Both cut-offs were set before the exam: 0 for one tile, 0.4745 for larger pictures. All on one home PC with a single graphics card. <a href="https://github.com/deriseis/caa-detector/blob/main/docs/RESULTS.md#how-it-was-trained">Full recipe</a> · <a href="https://github.com/deriseis/caa-detector/tree/main/study">Training code</a></p>
+  </div>
+</section>
+
+<section class="s wrap" id="use">
+  <p class="k">Use it</p>
+  <h2>Free, and it runs on your own computer</h2>
+  <div class="two" style="margin-top:18px">
+    <div>
+      <p>You need Python 3.10 or newer, and the first run downloads the 390 MB model. A graphics card helps but isn't required. Your pictures never leave your machine.</p>
+      <div class="code"><pre id="cmd">git clone https://github.com/deriseis/caa-detector
+cd caa-detector
+pip install -r requirements.txt
+python caa_detect.py examples --mpp 0.5</pre><button type="button" class="pill" data-copy="cmd">Copy</button></div>
+    </div>
+    <div>
+      <p>You get a yes or no and a score for every picture, and a copy of each larger one with the suspicious areas boxed.</p>
+      <div class="note"><p class="k">Technical detail</p><p><b>Set the zoom.</b> <code>--mpp</code> is microns per pixel: usually 0.5 for a 20x scan, 0.25 for 40x. The wrong zoom caused about half of version 2's false alarms. Made for amyloid-beta stains in brown or red; PNG, JPG, TIF or BMP. One flagged square makes a whole picture "CAA", so keep pictures to about 0.8 mm across; on bigger ones go by the marked areas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s wrap" id="limits">
+  <p class="k">Limits</p>
+  <h2>What it can't tell you</h2>
+  <div class="items">
+    <div><h3>No pathologist has checked its answers yet</h3><p>It was marked against experts' existing labels. Nobody with that training has gone through its calls one by one.</p></div>
+    <div><h3>It isn't for patients</h3><p>It says nothing about a person's health, how severe the CAA is, or which type it is.</p></div>
+    <div><h3>The exam was on small squares</h3><p>They were already centred on stained spots, which is easier than searching a whole slide. For larger pictures like the ones at the top there is only a practice score, so treat those answers with more care.</p></div>
+    <div><h3>It misses some</h3><p>Mostly thin or small vessels, and vessels beside large plaques. Other stains, and animal tissue, are untested.</p></div>
+  </div>
+  <div class="note"><p class="k">Help wanted</p><p>The most useful thing anyone can do is try it on slides from a new hospital and say where it fails. If you're a neuropathologist, a review of its mistakes would be worth more than any extra computing. <a href="https://github.com/deriseis/caa-detector/issues">Open an issue on GitHub</a>.</p></div>
+</section>
+
+<section class="s wrap" id="cite">
+  <p class="k">How to cite</p>
+  <h2>Using it in your work</h2>
+  <div class="two cite">
+    <div>
+      <p id="apa">DeRiseis, C. (2026). <i>CAA Detector: finding cerebral amyloid angiopathy in amyloid-stained brain tissue</i> (Version 0.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25616978</p>
+      <p class="tools"><button type="button" class="pill" data-copy="apa">Copy citation</button></p>
+      <p>Please also cite <a href="#credits">the three papers behind it</a>, and say which version you used. Later ones may answer differently.</p>
+      <p class="tools"><a class="pill" href="caa-detector.bib" download>All four, BibTeX</a><a class="pill" href="caa-detector.ris" download>All four, for Zotero or EndNote</a></p>
+    </div>
+    <div class="code"><pre id="bib">@software{deriseis2026caadetector,
+  author  = {DeRiseis, Christopher},
+  title   = {{CAA Detector: finding cerebral amyloid angiopathy in amyloid-stained brain tissue}},
+  year    = {2026},
+  version = {0.3.0},
+  note    = {Version 0.3.0},
+  howpublished = {\url{https://doi.org/10.5281/zenodo.25616978}},
+  publisher = {Zenodo},
+  doi     = {10.5281/zenodo.25616978},
+  url     = {https://doi.org/10.5281/zenodo.25616978}
+}</pre><button type="button" class="pill" data-copy="bib">Copy</button></div>
+  </div>
+</section>
+
+<section class="s wrap" id="credits">
+  <p class="k">Credits</p>
+  <h2>Built on work others shared</h2>
+  <p class="thanks">This work exists because of the people who donated their brains to research, and their families.</p>
+  <div class="two">
+    <div>
+      <p>The slides and expert marks come from the Keiser and Dugger labs and their colleagues, who published them openly. They had no part in this project and have not endorsed it.</p>
+    </div>
+    <ul class="refs">
+      <li>Tang et al. (2019), <i>Nature Communications</i> 10, 2173. <a href="https://doi.org/10.1038/s41467-019-10212-1">Paper</a> · <a href="https://doi.org/10.5281/zenodo.1470797">Data</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Taught on; the six small pictures above, unchanged.</li>
+      <li>Wong et al. (2023), <i>Communications Biology</i> 6, 668. <a href="https://doi.org/10.1038/s42003-023-05031-6">Paper</a> · <a href="https://github.com/keiserlab/amyloid-yolo-paper">Data</a>, <a href="licenses/amyloid-yolo-paper-MIT.txt">MIT, © 2021 keiserlab</a>. Taught on; the five pictures in the viewer, resized and recoloured on the detector's side, and the worked example, cropped and recoloured.</li>
+      <li>Wong et al. (2022), <i>Acta Neuropathologica Communications</i> 10, 66. <a href="https://doi.org/10.1186/s40478-022-01365-0">Paper</a>. The final exam.</li>
+      <li>Charidimou et al. (2022), <i>The Lancet Neurology</i> 21, 714-725. <a href="https://doi.org/10.1016/S1474-4422(22)00208-3">Paper</a>. Background on CAA only; none of its data was used.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="wrap end">
+  <p>By Christopher DeRiseis (<a href="https://orcid.org/0009-0009-2706-0082">ORCID</a>), with AI assistance (Claude, Anthropic) for the code, analysis and writing. Code and model: Apache 2.0.</p>
+  <p>Research use only. Not medical advice, and not a basis for diagnosis or treatment.</p>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+<p class="sr" id="said" role="status"></p>
+<script src="app.js"></script>
+</body>
+</html>

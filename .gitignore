@@ -1,0 +1,6 @@
+__pycache__/
+*.part
+weights/*.safetensors
+caa_results/
+.venv/
+.pytest_cache/

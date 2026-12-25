@@ -1,0 +1,71 @@
+TY  - COMP
+AU  - DeRiseis, Christopher
+TI  - CAA Detector: finding cerebral amyloid angiopathy in amyloid-stained brain tissue
+PY  - 2026
+ET  - 0.3.0
+PB  - Zenodo
+DO  - 10.5281/zenodo.25616978
+UR  - https://doi.org/10.5281/zenodo.25616978
+ER  - 
+
+TY  - JOUR
+AU  - Tang, Ziqi
+AU  - Chuang, Kangway V.
+AU  - DeCarli, Charles
+AU  - Jin, Lee-Way
+AU  - Beckett, Laurel
+AU  - Keiser, Michael J.
+AU  - Dugger, Brittany N.
+TI  - Interpretable classification of Alzheimer's disease pathologies with a convolutional neural network pipeline
+JO  - Nature Communications
+PY  - 2019
+VL  - 10
+SP  - 2173
+DO  - 10.1038/s41467-019-10212-1
+UR  - https://doi.org/10.1038/s41467-019-10212-1
+ER  - 
+
+TY  - JOUR
+AU  - Wong, Daniel R.
+AU  - Tang, Ziqi
+AU  - Mew, Nicholas C.
+AU  - Das, Sakshi
+AU  - Athey, Justin
+AU  - McAleese, Kirsty E.
+AU  - Kofler, Julia K.
+AU  - Flanagan, Margaret E.
+AU  - Borys, Ewa
+AU  - White, Charles L., III
+AU  - Butte, Atul J.
+AU  - Dugger, Brittany N.
+AU  - Keiser, Michael J.
+TI  - Deep learning from multiple experts improves identification of amyloid neuropathologies
+JO  - Acta Neuropathologica Communications
+PY  - 2022
+VL  - 10
+SP  - 66
+DO  - 10.1186/s40478-022-01365-0
+UR  - https://doi.org/10.1186/s40478-022-01365-0
+ER  - 
+
+TY  - JOUR
+AU  - Wong, Daniel R.
+AU  - Magaki, Shino D.
+AU  - Vinters, Harry V.
+AU  - Yong, William H.
+AU  - Monuki, Edwin S.
+AU  - Williams, Christopher K.
+AU  - Martini, Alessandra C.
+AU  - DeCarli, Charles
+AU  - Khacherian, Chris
+AU  - Graff, John P.
+AU  - Dugger, Brittany N.
+AU  - Keiser, Michael J.
+TI  - Learning fast and fine-grained detection of amyloid neuropathologies from coarse-grained expert labels
+JO  - Communications Biology
+PY  - 2023
+VL  - 6
+SP  - 668
+DO  - 10.1038/s42003-023-05031-6
+UR  - https://doi.org/10.1038/s42003-023-05031-6
+ER  - 
